@@ -1,2 +1,2 @@
-# GuessingGame
-...
+# How to run:
+Odin run .
