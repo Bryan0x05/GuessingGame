@@ -28,12 +28,12 @@ runGame :: proc( target : u32 )->bool{
             case: return .HIG
         }
     }
-    readGuess :: proc()->(u32,bool){
+    readGuess :: proc()->(val: u32, ok: bool){
         buf:[64]byte
         n := os.read(os.stdin, buf[:]) or_else 0
         text := strings.trim_space(string(buf[:n]))
-        value := strconv.parse_uint(text,10) or_return
-        return u32(value), true
+        parsed := strconv.parse_uint(text,10) or_return
+        return u32(parsed), true
     }
 
     guessLoop: for {
