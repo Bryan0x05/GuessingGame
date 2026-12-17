@@ -40,7 +40,8 @@ runGame :: proc( target : u32 )->bool{
         fmt.println("Guess a number [0,100]:")
         guess := readGuess() or_continue
         switch checkGuess( guess, target ) {
-            case .LOW: fmt.println("Too low!")
+            case .LOW:
+                fmt.println("Too low!")
             case .COR:
                 fmt.println("Exactly!")
                 break guessLoop
